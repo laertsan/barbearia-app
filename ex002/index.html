@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Los Hermanos</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1") center/cover no-repeat;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:rgba(0,0,0,0.85);
+padding:30px;
+border-radius:10px;
+width:350px;
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background:#ff9800;
+border:none;
+border-radius:5px;
+font-size:16px;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#e68900;
+}
+
+.logo{
+text-align:center;
+font-size:22px;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+💈 Barbearia do Fabinho
+</div>
+
+<h1>Agendar Horário</h1>
+
+<input type="text" id="nome" placeholder="Seu nome">
+
+<input type="tel" id="telefone" placeholder="Telefone">
+
+<select id="servico">
+<option>Corte</option>
+<option>Barba</option>
+<option>Corte + Barba</option>
+<option>Degradê</option>
+</select>
+
+<select id="barbeiro">
+<option>Fabinho</option>
+
+</select>
+
+<input type="date" id="data">
+
+<input type="time" id="hora">
+
+<button onclick="agendar()">Agendar no WhatsApp</button>
+
+</div>
+
+<script>
+
+function agendar(){
+
+let nome = document.getElementById("nome").value
+let telefone = document.getElementById("telefone").value
+let servico = document.getElementById("servico").value
+let barbeiro = document.getElementById("barbeiro").value
+let data = document.getElementById("data").value
+let hora = document.getElementById("hora").value
+
+let mensagem = `Olá, quero agendar um horário!
+
+Nome: ${nome}
+Telefone: ${telefone}
+Serviço: ${servico}
+Barbeiro: ${barbeiro}
+Data: ${data}
+Hora: ${hora}`
+
+let numero = "5599999999999"
+
+let url = "https://wa.me/"+numero+"?text="+encodeURIComponent(mensagem)
+
+window.open(url)
+
+}
+
+</script>
+
+</body>
+</html>
